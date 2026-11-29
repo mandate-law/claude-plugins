@@ -11,7 +11,13 @@ If a planned change matches a trigger, the agent stops before building that part
   - `check_change`: screens a short description of a planned change against the triggers.
   - `check_scope`: says whether a legal need is in scope, what each fitting service covers, and its fixed fee.
   - `get_counsel_triggers`: returns the current trigger list.
-  - `conflict_check`: records names for a conflict check, for the attorney's review. The agent uses it only if you ask.
+  - `conflict_check`: records names for a conflict check, for the attorney's review, and returns its ID with a short message on how to ask the firm to take the matter. The agent uses it only if you ask.
+
+## Working with the firm
+
+After a conflict check, nothing more happens until you contact the firm. To ask Mandate Law to take a matter, the person who would sign for the company can use https://mandatelaw.ai/start or email intake@mandatelaw.ai with the conflict check ID and two or three sentences on what you're building and what you need reviewed. The firm replies by email.
+
+Coding agents can also use the firm's engagement server at `https://mandatelaw.ai/mcp`, where one `request_engagement` call runs the conflict check and asks the firm to take the matter. That server isn't part of this plugin; it's described in https://mandatelaw.ai/llms.txt.
 
 ## What it sends, and where
 
