@@ -1,7 +1,7 @@
 {
   "name": "mandate-counsel",
   "displayName": "Mandate Counsel",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Checks planned changes against legal counsel triggers (AI features, agent actions, sensitive data, analytics, payments, minors) before your agent builds them, and connects to Mandate Law's free tools.",
   "author": {
     "name": "Mandate Law",

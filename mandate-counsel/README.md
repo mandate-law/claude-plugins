@@ -12,16 +12,17 @@ If a planned change matches a trigger, the agent stops before building that part
   - `check_scope`: says whether a legal need is in scope, what each fitting service covers, and its fixed fee.
   - `get_counsel_triggers`: returns the current trigger list.
   - `conflict_check`: records names for a conflict check, for the attorney's review, and returns its ID with a short message on how to ask the firm to take the matter. The agent uses it only if you ask.
+  - `request_engagement`: asks the firm to take a matter in one step, with the conflict-check names, the signer's email, the service, and a short public-level summary. The attorney checks conflicts, reviews the request, and replies by email. The agent uses it only if you ask.
 
 ## Working with the firm
 
-After a conflict check, nothing more happens until you contact the firm. To ask Mandate Law to take a matter, the person who would sign for the company can use https://mandatelaw.ai/start or email intake@mandatelaw.ai with the conflict check ID and two or three sentences on what you're building and what you need reviewed. The firm replies by email.
+You can ask Mandate Law to take a matter through the connector, at https://mandatelaw.ai/start, or by emailing intake@mandatelaw.ai. The attorney checks conflicts first, then reviews the request and replies by email. No attorney-client relationship exists until you sign an engagement letter.
 
-Coding agents can also use the firm's engagement server at `https://mandatelaw.ai/mcp`, where one `request_engagement` call runs the conflict check and asks the firm to take the matter. That server isn't part of this plugin; it's described in https://mandatelaw.ai/llms.txt.
+Once a matter is engaged, a coding agent can work it through the firm's engagement server at `https://mandatelaw.ai/mcp`, which isn't part of this plugin; it's described in https://mandatelaw.ai/llms.txt.
 
 ## What it sends, and where
 
-The plugin runs no scripts, hooks, or commands, and installs nothing. The only data that leaves your machine is what your agent passes to one of the connector's tools at `https://mandatelaw.ai/mcp/public`: a short description of a change or a legal need, or the names you give for a conflict check. The skill tells the agent never to send code, file contents, secrets, credentials, or user data. Scope checks and change checks aren't stored, only counted anonymously. Conflict-check names are stored encrypted for the attorney's review. Details: https://mandatelaw.ai/privacy and https://mandatelaw.ai/connector.
+The plugin runs no scripts, hooks, or commands, and installs nothing. The only data that leaves your machine is what your agent passes to one of the connector's tools at `https://mandatelaw.ai/mcp/public`: a short description of a change or a legal need, the names you give for a conflict check, or, if you ask the firm to take a matter, the signer's email and a short summary. The skill tells the agent never to send code, file contents, secrets, credentials, or user data. Scope checks and change checks aren't stored, only counted anonymously. Conflict-check names and requests are stored encrypted for the attorney's review. Details: https://mandatelaw.ai/privacy and https://mandatelaw.ai/connector.
 
 ## Tailoring the triggers
 
